@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Afiche con QR</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Berkshire Swash";src:url(berkshire-swash.woff2) format("woff2")}
+@font-face{font-family:Nunito;src:url(nunito.woff2) format("woff2");font-weight:200 1000}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#dcebe4;font:700 17px/1.4 Nunito,system-ui,sans-serif;color:#3b0a10}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;max-width:210mm;margin:auto;padding:16px}
+label{flex:1 1 260px}input{display:block;width:100%;font:500 16px Nunito,sans-serif;padding:12px;border:2px solid #0b6b3a;border-radius:10px;margin-top:4px}
+button{font:800 17px Nunito,sans-serif;border:0;border-radius:24px;background:#c4141f;color:#fff;min-height:48px;padding:0 24px;cursor:pointer}
+#hoja{container-type:inline-size;width:min(100%,210mm);margin:auto}
+#af{aspect-ratio:210/297;position:relative;overflow:hidden;background:linear-gradient(#8c0a17,#d3202a 75%);color:#fff;text-align:center}
+#af i{position:absolute;background:#fff;opacity:.7;border-radius:50%}
+#af h1{font:400 14.5cqw/.95 "Berkshire Swash",Georgia,serif;margin:6cqw 0 1.6cqw;position:relative}
+#af p{margin:0;font-weight:800;font-size:4cqw;position:relative}
+#af .g{position:absolute;left:24%;bottom:8.500%;width:52%;height:34%}#af .g svg{width:100%;height:100%;overflow:visible}
+#q{position:absolute;left:26%;top:27.500%;width:48%;aspect-ratio:1;background:#fff;border:1.300cqw solid #0b6b3a;border-radius:3cqw;padding:1cqw}#q svg{width:100%;height:100%;display:block}
+#af .b{position:absolute;bottom:0;width:100%;background:#fff;color:#c4141f;padding:1.500cqw 0 4cqw}
+@media print{form{display:none}body{background:none}#hoja{width:210mm}#af{height:296.500mm;aspect-ratio:auto}}
+</style></head><body>
+<form><label for="u">Enlace que abre el QR<input id="u" type="url"></label><button>Imprimir o guardar PDF</button></form>
+<div id="hoja"><div id="af"><h1>Feliz Navidad</h1><p>Sistemas tiene un regalo para ti</p><div class="g"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <defs>
+      <radialGradient id="halo"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffd766" stop-opacity=".75"/><stop offset="1" stop-color="#ffd766" stop-opacity="0"/></radialGradient>
+      <linearGradient id="caja" x2="1"><stop stop-color="#12864b"/><stop offset="1" stop-color="#0a5f34"/></linearGradient>
+    </defs>
+    <path d="M-900 350Q-300 250 200 330T1300 300V420H-900Z" fill="#f3d9dc"/>
+    <path d="M-900 380Q-100 300 200 352T1300 350V420H-900Z" fill="#fff"/>
+    <ellipse cx="212" cy="368" rx="140" ry="14" fill="#dcebe4"/>
+    <circle id="destello" cx="200" cy="200" r="210" fill="url(#halo)" opacity="0"/>
+    <g id="cuerpo">
+      <rect x="90" y="190" width="220" height="176" rx="8" fill="url(#caja)"/>
+      <path d="M232 190h78v168q0 8-8 8h-70z" fill="#064626" opacity=".28"/>
+      <rect x="178" y="190" width="44" height="176" fill="#d3202a"/><rect x="178" y="190" width="10" height="176" fill="#ff5a5f" opacity=".7"/>
+      <path d="M90 190h220v16H90z" fill="#04331b" opacity=".45"/>
+      <g id="etiqueta"><path d="M214 214Q244 218 252 236" fill="none" stroke="#fff" stroke-width="2.5"/><g transform="rotate(8 280 270)"><path d="M230 240l12-12h90q8 0 8 8v56q0 8-8 8h-94q-8 0-8-8z" fill="#fff"/><circle cx="246" cy="240" r="4" fill="#c4141f"/><text x="286" y="264" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#0b6b3a">De: Sistemas</text><text x="286" y="286" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#c4141f">Para: ti</text></g></g>
+    </g>
+    <g id="tapa">
+      <rect x="76" y="148" width="248" height="48" rx="8" fill="#168f52"/><path d="M232 148h84q8 0 8 8v32q0 8-8 8h-84z" fill="#064626" opacity=".28"/>
+      <rect x="176" y="148" width="48" height="48" fill="#e32b34"/>
+      <path d="M200 148C150 60 74 70 92 118c9 26 66 30 108 30Z" fill="#e32b34"/><path d="M194 144c-32-34-70-46-82-28 6 20 48 26 82 28Z" fill="#8c0a17"/>
+      <path d="M200 148C250 60 326 70 308 118c-9 26-66 30-108 30Z" fill="#c4141f"/><path d="M206 144c32-34 70-46 82-28-6 20-48 26-82 28Z" fill="#780813"/>
+      <rect x="180" y="122" width="40" height="36" rx="12" fill="#ff4a50"/>
+      <path d="M72 152q6-16 26-13 14-12 32 0 18-7 30 4 6 10-6 13-14-4-22 6-12 8-22-2-10 8-20 2-14 2-18-10Z" fill="#fff"/>
+    </g>
+  </svg></div><div id="q"></div><div class="b"><p>Escanéame con tu celular</p></div></div></div>
+<script src="qrcode.js"></script>
+<script>
+// El QR usa el dominio donde está publicada esta página
+const u=document.getElementById('u'),q=document.getElementById('q'),af=document.getElementById('af');
+u.value=new URL('./',location.href).href;
+const pinta=()=>{ const c=qrcode(0,'M'); c.addData(u.value.trim()); c.make(); const n=c.getModuleCount(); let d='';
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(c.isDark(y,x))d+=`M${x+3} ${y+3}h1v1h-1z`;
+  q.innerHTML=`<svg viewBox="0 0 ${n+6} ${n+6}" shape-rendering="crispEdges" role="img" aria-label="Código QR"><path fill="#064626" d="${d}"/></svg>` };
+u.oninput=pinta; pinta();
+document.querySelector('form').onsubmit=e=>{e.preventDefault();print()};
+for(let i=0;i<60;i++){const s=document.createElement('i'),t=.6+Math.random()*1.2;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*70}%;width:${t}cqw;height:${t}cqw`;af.prepend(s)}
+</script></body></html>
