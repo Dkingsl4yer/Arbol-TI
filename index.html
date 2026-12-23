@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Navidad con TI</title>
-<meta name="claude:search" content="Saludo navideño interactivo de Sistemas, el área de TI de Crops, pensado para celular y para abrirse con un código QR. Santa cruza la pantalla en su trineo con renos, deja el saludo letra por letra y suelta regalos; se abre un regalo, se encienden las esferas de un árbol con una foto propia dentro, se limpia una ventana con escarcha y se hace bailar a un muñeco de nieve y dos pingüinos. Cielo rojo, árbol verde, nieve que cae y melodía navideña. Tarjeta navideña digital.">
+<meta name="claude:search" content="Saludo navideño interactivo de Sistemas, el área de TI de Crops, pensado para celular y para abrirse con un código QR. Santa cruza la pantalla en su trineo con renos, deja el saludo letra por letra y suelta regalos; se abre un regalo, se pone una selfie en una de las dieciséis esferas del árbol y, si se desea, se comparte con todos, se limpia una ventana con escarcha y se hace bailar a un muñeco de nieve y dos pingüinos. Cielo rojo, árbol verde, nieve que cae y melodía navideña. Tarjeta navideña digital.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#a80f1c">
 <meta name="description" content="Sistemas, el área de TI de Crops, tiene un regalo para ti. Ábrelo.">
@@ -107,48 +107,51 @@ h1,h2,header p,.col>p,.btn,#deseo{position:relative;z-index:31}
 #arbol header .firma{display:table;background:#fff;color:var(--verde);border-radius:20px;padding:4px 16px;font-size:16px;font-weight:800;margin-top:10px}
 #pino{flex:1 1 300px;min-height:300px;max-height:min(640px,120vw);width:100%;overflow:visible;display:block;margin-top:auto}
 .esf{cursor:pointer;outline:none}
-.esf .bola{fill:#2c5c44;stroke:#7fa893;stroke-width:1.500}
-.esf .ico{fill:none;stroke:#cfe3d8;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
-.esf .aura{opacity:0}
-.esf.on .aura{opacity:1}.esf.on .bola{fill:#d3202a;stroke:#fff}.esf.on.b .bola{fill:#fff;stroke:#d3202a}
-.esf.on .ico{stroke:#fff}.esf.on.b .ico{stroke:#c4141f}
+.esf .bola{fill:#e32b34;stroke:#ffd766;stroke-width:2.500}.esf.b .bola{fill:#fff;stroke:#e32b34}
+.esf .ico,.esf .camo{fill:none;stroke:#fff;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}.esf.b .ico,.esf.b .camo{stroke:#c4141f}
+.esf .ico,.esf.on .camo,.esf.con .camo{display:none}.esf.on .ico{display:block}
+.esf .aura{opacity:0}.esf.on .aura{opacity:.9}.esf.ajena .aura{opacity:.4}
+.esf .anillo{fill:none;stroke:#ffd766;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:late 2.200s ease-out infinite}.esf.on .anillo{display:none}
+@keyframes late{0%{transform:scale(.95);opacity:.95}70%,100%{transform:scale(1.55);opacity:0}}
 .esf:focus-visible .bola{stroke:var(--luz);stroke-width:5}
 .foco{opacity:.35}
-.esf .foto{display:none}.esf.con .foto{display:block}.esf.con .ico{display:none}
-#deseo{background:#fff;color:var(--tinta);padding:4px 20px 34px;text-align:center;min-height:124px}
+.esf .foto{display:none}.esf.con .foto{display:block}.esf.con .ico{display:none!important}
+#deseo{background:#fff;color:var(--tinta);padding:2px 16px 26px;text-align:center;min-height:124px}
 #deseo>div{max-width:400px;margin:auto}
 #deseo strong{display:block;font:400 clamp(26px,7.6vw,34px)/1.15 "Berkshire Swash",Georgia,serif;color:var(--rojo);margin-bottom:6px}
-#luces{display:flex;gap:8px;justify-content:center;margin:0 auto 12px;padding:0;list-style:none}
-#luces li{width:12px;height:12px;border-radius:50%;background:var(--sombra)}
-#luces li.on{background:var(--verde)}
+#deseo .fila{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+#cta{display:inline-flex;align-items:center;gap:10px;font-size:18px;min-height:56px;border-radius:28px;padding:10px 18px}
+#cta svg{width:28px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linejoin:round;flex:none}
+#galeria{min-height:56px;border-radius:28px;padding:8px 14px;background:#fff;color:var(--verde);border:3px solid var(--verde)}
+#galeria[hidden]{display:none}
 </style>
 <section id="arbol">
   <span class="guirnalda"></span>
   <header><h1 class="ent">Felices fiestas</h1><p class="ent">Que la paz, la salud y la alegría estén siempre en línea en tu hogar.</p><p class="ent firma">Sistemas · Área de TI de Crops</p></header>
-  <svg id="pino" viewBox="0 0 400 480" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Árbol de Navidad con seis esferas para encender">
+  <svg id="pino" viewBox="0 0 400 530" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Árbol de Navidad. Toca una esfera para poner tu selfie">
     <defs>
       <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#ffd766" stop-opacity=".55"/><stop offset="1" stop-color="#ffd766" stop-opacity="0"/></radialGradient>
       <linearGradient id="hoja" x2="1" y2=".4"><stop stop-color="#1a9a58"/><stop offset="1" stop-color="#075430"/></linearGradient>
     </defs>
-    <g fill="#a51220"><path d="M-500 420V330l60-90 60 90 50-70 60 100 70-130 80 150 60-90 60 100V440H-500Z"/><path d="M330 440l50-110 50 80 60-130 70 120 60-90 60 100 80-120 90 150H330Z"/></g>
+    <g transform="translate(0 50)"><g fill="#a51220"><path d="M-500 420V330l60-90 60 90 50-70 60 100 70-130 80 150 60-90 60 100V440H-500Z"/><path d="M330 440l50-110 50 80 60-130 70 120 60-90 60 100 80-120 90 150H330Z"/></g>
     <path d="M-1400 440Q-300 350 160 415T1800 380V482H-1400Z" fill="#f0dfe0"/>
     <path d="M-1400 470Q-200 390 200 428T1800 430V482H-1400Z" fill="#fff"/>
     <ellipse cx="215" cy="440" rx="150" ry="12" fill="#dcebe4"/>
-    <path d="M178 370h44l5 70h-54z" fill="#6b1a16"/><path d="M204 370h18l5 70h-20z" fill="#4a0e0d"/>
+    <path d="M178 370h44l5 70h-54z" fill="#6b1a16"/><path d="M204 370h18l5 70h-20z" fill="#4a0e0d"/></g>
     <g id="capas"></g>
-    <path id="cable" d="M322 384C362 392 352 428 332 440S318 468 340 460" fill="none" stroke="#064626" stroke-width="4"/>
-    <g transform="translate(338 450) rotate(-10)"><rect width="26" height="18" rx="3" fill="#fff" stroke="#0b6b3a" stroke-width="2"/><path d="M8 3v7m5-7v7m5-7v7" stroke="#c4141f" stroke-width="2"/></g>
+    <g transform="translate(0 50)">    <path id="cable" d="M322 384C362 392 352 428 332 440S318 468 340 460" fill="none" stroke="#064626" stroke-width="4"/>
+    <g transform="translate(338 450) rotate(-10)"><rect width="26" height="18" rx="3" fill="#fff" stroke="#0b6b3a" stroke-width="2"/><path d="M8 3v7m5-7v7m5-7v7" stroke="#c4141f" stroke-width="2"/></g></g>
     <g id="focos"></g>
-    <g id="cajas">
+    <g transform="translate(0 50)"><g id="cajas">
       <rect x="66" y="404" width="62" height="46" rx="4" fill="#d3202a"/><path d="M104 404h24v46h-24z" fill="#8c0a17" opacity=".5"/><path d="M91 404h12v46H91z" fill="#fff"/><path d="M97 404c-20-20-28-4 0 0 28-4 20-20 0 0" fill="none" stroke="#fff" stroke-width="5"/>
       <rect x="270" y="414" width="50" height="36" rx="4" fill="#fff" stroke="#dcebe4"/><path d="M270 427h50v10h-50z" fill="#0b6b3a"/><path d="M290 414h10v36h-10z" fill="#0b6b3a"/><path d="M295 414c-16-17-24-3 0 0 24-3 16-17 0 0" fill="none" stroke="#0b6b3a" stroke-width="4"/>
-    </g>
+    </g></g>
     <g id="estrella"><circle id="gloria" cx="200" cy="48" r="80" fill="url(#glow)" opacity="0"/><g id="ondas" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0"><path d="M176 10a34 34 0 0 1 48 0"/><path d="M163 -6a53 53 0 0 1 74 0"/></g><path id="punta" d="M200 20l8.500 19 20.500 2-15.500 14 4.500 20.500-18-10.500-18 10.500 4.500-20.500-15.500-14 20.500-2z" fill="#f3d9dc" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/></g>
-    <g id="esferas"></g>
+    <g id="esferas"></g><g id="mano" pointer-events="none" opacity="0"><circle id="toque" r="16" fill="none" stroke="#fff" stroke-width="5" opacity="0"/><g id="dedo"><path d="M0 0c5 0 8 3 8 8v17l17 4c6 2 9 6 8 12l-3 16c-1 6-5 9-11 9H4c-4 0-7-2-9-5l-15-20c-3-5 2-10 7-7l5 4V8c0-5 3-8 8-8z" fill="#fff" stroke="#3b0a10" stroke-width="3" stroke-linejoin="round"/><path d="M9 30v8M17 32v7M25 34v6" stroke="#3b0a10" stroke-width="2.500" stroke-linecap="round"/></g></g>
   </svg>
   <div id="deseo"><div>
-    <ul id="luces" aria-hidden="true"></ul>
-    <div id="texto" aria-live="polite"><strong>Toca y tómate una selfie</strong></div>
+    <div id="texto" aria-live="polite"><strong>¡Falta tu foto en el árbol!</strong></div>
+    <div class="fila"><button class="btn" id="cta"><svg viewBox="-15 -14 30 27" aria-hidden="true"><path d="M-12-6h5l3-5h8l3 5h5v16h-24z"/><circle cy="2" r="4.500"/></svg>Tomar selfie</button><button id="galeria" hidden></button></div>
   </div></div>
 </section>
 
@@ -228,7 +231,7 @@ h1,h2,header p,.col>p,.btn,#deseo{position:relative;z-index:31}
 <!-- Santa y sus renos cruzan la primera pantalla; la despedida tiene su propio trineo -->
 <style>#cielo{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;overflow:hidden;z-index:44;pointer-events:none}#trineo{position:absolute;left:0;top:0;width:560px;height:158px;overflow:visible;pointer-events:none;visibility:hidden}#trineo g{pointer-events:auto;cursor:pointer}</style>
 <div id="cielo"><svg id="trineo" viewBox="0 0 620 175" aria-hidden="true"></svg></div>
-<!-- Cámara: la foto se queda en el celular, no se envía a ningún lado -->
+<!-- Cámara: la foto solo sale del celular si la persona pulsa Compartir -->
 <style>
 #cam{position:fixed;inset:0;z-index:47;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:12px;background:none;color:#fff;overflow:hidden auto;text-align:center;font:700 17px/1.35 Nunito,system-ui,sans-serif}
 #cam[open]{display:grid;align-content:safe center;justify-items:center}
@@ -264,9 +267,26 @@ h1,h2,header p,.col>p,.btn,#deseo{position:relative;z-index:31}
   <div id="acc"><div class="fila" id="f1"><button class="btn" id="dispara">Tomar selfie</button><button class="lin" id="gira">Girar cámara</button></div>
   <div class="fila" id="f2"><input type="file" id="archivo" accept="image/*" capture="user"><label class="btn" for="archivo">Abrir cámara</label></div></div>
   <button class="lin" id="sinfoto">Seguir sin foto</button>
-  <small>Tu foto solo se ve en tu celular. No se guarda ni se envía.</small>
+  <small>Tu selfie se queda en tu celular, salvo que tú elijas compartirla.</small>
   </div><div id="flash"></div>
 </dialog>
+<style>
+#compa{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:46;width:min(100vw - 24px,420px);background:#fff;color:var(--tinta);border-radius:22px;padding:18px;box-shadow:0 0 0 5px var(--luz),0 16px 50px #0009;display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 14px;align-items:center}
+#compa[hidden]{display:none}
+#compa img{width:84px;height:84px;border-radius:50%;border:4px solid var(--rojo);object-fit:cover}
+#compa b{font:400 24px/1.1 "Berkshire Swash",Georgia,serif;color:var(--rojo)}
+#compa p{grid-column:1/-1;font-size:15px;line-height:1.4;margin-top:8px}
+#compa .fila{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+#compa .btn{flex:1 1 170px}#compa .lin2{flex:1 1 110px;min-height:48px;background:none;color:var(--verde);text-decoration:underline;text-underline-offset:4px}
+#muro{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px 16px 40px;background:linear-gradient(var(--verde2),var(--verde));color:#fff;text-align:center;overflow:auto}
+#muro h2{margin:0 56px 6px}#muro>p{font-size:15px}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:22px 14px;max-width:900px;margin:26px auto 0}
+#lista div{position:relative}#lista div::before{content:"";position:absolute;left:50%;top:-8px;width:18px;height:12px;margin-left:-9px;background:var(--luz);border-radius:3px 3px 0 0}
+#lista img{display:block;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff;background:var(--verde2)}
+#cerrar{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--rojo);font-size:28px;line-height:1;z-index:1}
+</style>
+<div id="compa" role="dialog" aria-labelledby="compat" hidden><img id="compaimg" alt="Tu selfie"><b id="compat">¿La ponemos en el árbol de todos?</b><p id="compap"></p><div class="fila"><button class="btn" id="comparte">Sí, compartirla</button><button class="lin2" id="nocomparte">Solo para mí</button></div></div>
+<dialog id="muro" aria-labelledby="murot"><button id="cerrar" aria-label="Cerrar">×</button><h2 id="murot">Las selfies de Crops</h2><p>¿Quieres quitar la tuya? Avísale a Sistemas.</p><div id="lista"></div></dialog>
 <canvas id="nieve" aria-hidden="true"></canvas>
 
 <script>/*!
@@ -381,31 +401,32 @@ const entrada=()=>{ vueloTL&&vueloTL.kill();saludo&&saludo.kill();G.killTweensOf
 /* ---------- Dibujo del árbol ---------- */
 const capa=(y0,y1,w,n)=>{ const s=2*w/n, q=d=>Array(n).fill(`q${s/2} ${d} ${s} 0`).join(''), r=d=>Array(n).fill(`q${-s/2} ${d} ${-s} 0`).join(''), m=y0+(y1-y0)*.62;
   return `<g class="capa"><path d="M200 ${y0}Q${200-w*.3} ${m} ${200-w} ${y1}${q(26)}Q${200+w*.3} ${m} 200 ${y0}Z" fill="url(#hoja)"/><path d="M200 ${y0}Q${200+w*.12} ${m} ${200+w*.3} ${y1+8}L${200+w} ${y1}Q${200+w*.3} ${m} 200 ${y0}Z" fill="#04331b" opacity=".25"/><path d="M${200-w} ${y1}${q(28)}${r(10)}Z" fill="#fff"/></g>` };
-$('capas').innerHTML=capa(195,376,158,5)+capa(125,284,120,4)+capa(52,190,80,3);
-let f='';for(const[y,w,n]of[[168,52,6],[256,86,9],[352,122,12]])for(let i=0;i<=n;i++){const t=i/n,x=200-w+2*w*t,yy=y-18+(1-(2*t-1)**2)*20;f+=`<circle class="foco" cx="${x}" cy="${yy}" r="3.6" fill="${i%2?'#fff':'#ffd766'}"/>`}
+$('capas').innerHTML=capa(258,430,182,6)+capa(180,346,150,5)+capa(112,262,118,4)+capa(52,178,80,3);
+let f='';for(const[y,w,n]of[[160,50,6],[240,84,9],[322,112,11],[404,142,14]])for(let i=0;i<=n;i++){const t=i/n,x=200-w+2*w*t,yy=y-18+(1-(2*t-1)**2)*20;f+=`<circle class="foco" cx="${x}" cy="${yy}" r="3.6" fill="${i%2?'#fff':'#ffd766'}"/>`}
 $('focos').innerHTML=f;
 let b='';for(const[x,y,k]of[[40,150,1],[96,164,1.25],[300,140,1],[356,158,1.35],[250,150,.8],...[-60,-130,-215,-300,-390,-480,-580,-690,-800,460,535,615,700,790,890,1000,1110].map((x,i)=>[x,150-Math.min(26,Math.abs(x-200)*.05),[1.2,.85,1.45][i%3]])])b+=`<g transform="translate(${x} ${y}) scale(${k})"><g class="arbolito"><path d="M-4-6h8V8h-8z" fill="#4a0e0d"/><path d="M0-92Q-12-44-32-6Q0 6 32-6Q12-44 0-92Z" fill="#12864b"/><path d="M0-92Q4-40 10-2Q24-2 32-6Q12-44 0-92Z" fill="#064626" opacity=".5"/><path d="M0-92Q-6-66-14-46Q-4-54 0-46Q6-54 14-46Q6-66 0-92Z" fill="#fff"/></g></g>`;
 $('bosque').innerHTML=b;
 if(mueve)G.fromTo('.arbolito',{rotation:-4},{rotation:4,transformOrigin:'50% 100%',duration:1.3,yoyo:true,repeat:-1,ease:'sine.inOut',stagger:.2});
 
+// Deseo e ícono de cada esfera (se repiten a lo largo del árbol)
 const D=[
- [200,142,'Que tu señal nunca se caiga',0,'<path d="M-12-3a17 17 0 0 1 24 0M-7 3a10 10 0 0 1 14 0"/><circle cy="9" r="1.500"/>'],
- [148,222,'Contraseña: felicidad',0,'<rect x="-9" y="-2" width="18" height="13" rx="2"/><path d="M-5-2v-4a5 5 0 0 1 10 0v4"/>'],
- [250,228,'Respalda cada abrazo',0,'<path d="M-8 8a6 6 0 0 1 0-12 8 8 0 0 1 15-1 6.500 6.500 0 0 1 1 13z"/>'],
- [94,322,'Cierra sesión y celebra',0,'<rect x="-7" y="-11" width="14" height="22" rx="7"/><path d="M0-11v8"/>'],
- [200,318,'Cero pantallas azules',0,'<rect x="-12" y="-10" width="24" height="16" rx="2"/><path d="M-5 11H5M0 6v5"/>'],
- [306,322,'Más salud, paz y risas',0,'<path d="M0 10C-20-3-9-15 0-6 9-15 20-3 0 10Z"/>']];
-$('luces').innerHTML=D.map(()=>'<li></li>').join('');
-$('esferas').innerHTML=D.map(([x,y,t,,ic],i)=>`<g transform="translate(${x} ${y})"><g class="esf ${i%2?'b':''}" role="button" tabindex="0" aria-label="Tomarte una foto para la esfera ${i+1}"><g class="tam"><circle class="aura" r="50" fill="url(#glow)"/><circle r="34" fill="transparent"/><path d="M-5-29h10v7h-10z" fill="#ffd766"/><circle class="bola" r="24"/><g class="foto"><clipPath id="cf${i}"><circle r="22.5"/></clipPath><image x="-22.5" y="-22.5" width="45" height="45" preserveAspectRatio="xMidYMid slice" clip-path="url(#cf${i})"/></g><path d="M-15-9a18 18 0 0 1 9-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/><g class="ico">${ic}</g></g></g></g>`).join('');
+ ['Que tu señal nunca se caiga','<path d="M-12-3a17 17 0 0 1 24 0M-7 3a10 10 0 0 1 14 0"/><circle cy="9" r="1.500"/>'],
+ ['Contraseña: felicidad','<rect x="-9" y="-2" width="18" height="13" rx="2"/><path d="M-5-2v-4a5 5 0 0 1 10 0v4"/>'],
+ ['Respalda cada abrazo','<path d="M-8 8a6 6 0 0 1 0-12 8 8 0 0 1 15-1 6.500 6.500 0 0 1 1 13z"/>'],
+ ['Cierra sesión y celebra','<rect x="-7" y="-11" width="14" height="22" rx="7"/><path d="M0-11v8"/>'],
+ ['Cero pantallas azules','<rect x="-12" y="-10" width="24" height="16" rx="2"/><path d="M-5 11H5M0 6v5"/>'],
+ ['Más salud, paz y risas','<path d="M0 10C-20-3-9-15 0-6 9-15 20-3 0 10Z"/>']];
+const POS=[[200,142],[160,206],[240,206],[116,264],[200,264],[284,264],[150,322],[250,322],[78,352],[322,352],[200,370],[128,414],[272,414],[50,432],[350,432],[200,434]];
+const CAMARA='<path d="M-12-6h5l3-5h8l3 5h5v16h-24z"/><circle cy="2" r="4.500"/>';
+$('esferas').innerHTML=POS.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="esf ${i%2?'b':''}" role="button" tabindex="0" aria-label="Esfera ${i+1}: toca para poner tu selfie"><circle class="anillo" r="25" style="animation-delay:${-(i%5)*.45}s"/><g class="vuelta"><g class="tam"><circle class="aura" r="42" fill="url(#glow)"/><circle r="31" fill="transparent"/><path d="M-5-29h10v7h-10z" fill="#ffd766"/><circle class="bola" r="24"/><g class="foto"><clipPath id="cf${i}"><circle r="22.5"/></clipPath><image x="-22.5" y="-22.5" width="45" height="45" preserveAspectRatio="xMidYMid slice" clip-path="url(#cf${i})"/></g><path d="M-15-9a18 18 0 0 1 9-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/><g class="ico">${D[i%6][1]}</g><g class="camo">${CAMARA}</g></g></g></g></g>`).join('');
 const esf=[...document.querySelectorAll('.esf')]; let fin=false;
 const dice=t=>{ const s=document.createElement('strong');s.textContent=t;$('texto').replaceChildren(s);anima($('texto'),'bounceIn') };
 const centro=e=>{const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]};
 const prende=(e,i)=>{
-  const antes=e.classList.contains('on'); e.classList.add('on'); e.setAttribute('aria-label',(e.classList.contains('con')?'Esfera con tu foto: ':'Esfera encendida: ')+D[i][2]);
-  $('luces').children[i].classList.add('on'); dice(D[i][2]); tin([523,587,659,784,880,1046][i]);
+  const antes=e.classList.contains('on'); e.classList.add('on'); e.setAttribute('aria-label',(e.classList.contains('con')?'Esfera con tu foto: ':'Esfera encendida: ')+D[i%6][0]);
+  dice(D[i%6][0]); tin([523,587,659,784,880,1046][i%6]);
   if(mueve)G.fromTo(e,{rotation:-22,svgOrigin:'0 -30'},{rotation:0,svgOrigin:'0 -30',duration:1.8,ease:'elastic.out(1.4,.25)',overwrite:true});
   estalla(...centro(e),antes?14:26,.6);
-  if(!fin&&esf.every(x=>x.classList.contains('on'))){fin=true;setTimeout(enciende,calma?0:2600)}
 };
 /* ---------- Foto en la esfera ---------- */
 const cam=$('cam'),vid=$('vid'); let cual=0,flujo=null,turno=0,lado='user',foto='',espera;
@@ -438,18 +459,19 @@ cam.addEventListener('close',()=>{ clearTimeout(espera);apaga();giro&&giro.pause
 addEventListener('pagehide',apaga); addEventListener('keydown',e=>{ if(e.key==='Escape'&&cam.open)sale() });
 // La foto baja en espiral hasta su esfera y el árbol lo celebra
 const coloca=()=>{ if(!cam.open)return; const e=esf[cual],i=cual,o=$('bola').getBoundingClientRect(),url=foto;
-  const pon=()=>{ e.querySelector('image').setAttribute('href',url); e.classList.add('con'); e.querySelector('.tam').setAttribute('transform','translate(0 4) scale(1.42)') };
-  if(!mueve){ pon(); sale(); return prende(e,i) }
+  const pon=()=>{ e.querySelector('image').setAttribute('href',url); e.classList.add('con'); e.querySelector('.tam').setAttribute('transform','translate(0 2) scale(1.15)') };
+  mia(e,i);
+  if(!mueve){ pon(); sale(); prende(e,i); return trasSelfie(url) }
   const d=e.querySelector('.bola').getBoundingClientRect(),v=document.createElement('img'),dx=d.x+d.width/2-o.x-o.width/2,dy=d.y+d.height/2-o.y-o.width/2;
   v.src=url;v.alt='';v.className='viaja';v.style.cssText=`left:${o.x}px;top:${o.y}px;width:${o.width}px;height:${o.width}px;border-radius:50%;border:8px solid #fff;box-shadow:0 0 50px 12px #ffd766b0`;document.body.append(v);
   const lado2=dx>0?-1:1; [1568,1318,1046,880,784].forEach((n,k)=>setTimeout(()=>tin(n),k*150));
-  G.timeline({onComplete(){ v.remove();pon();sale();prende(e,i); const[x,y]=centro(e.querySelector('.bola')); onda(x,y,'#ffd766',4);onda(x,y,'#fff',2);estalla(x,y,130,1.4);fuegos(6);
+  G.timeline({onComplete(){ v.remove();pon();sale();prende(e,i); const[x,y]=centro(e.querySelector('.bola')); onda(x,y,'#ffd766',4);onda(x,y,'#fff',2);estalla(x,y,130,1.4);fuegos(6);trasSelfie(url);
       G.fromTo('.capa',{scaleX:1,scaleY:1},{scaleX:1.07,scaleY:.97,transformOrigin:'50% 100%',duration:.16,stagger:.06,yoyo:true,repeat:3}) }})
    .set('#bola',{opacity:0}).to('#caja',{opacity:0,duration:.3},0).to('#fondo,#rayos',{opacity:0,duration:.9},.15)
    .to(v,{scale:1.12,duration:.25,ease:'power2.out'},0)
-   .to(v,{keyframes:[{x:dx*.4+lado2*W*.28,y:dy*.35-40,scale:.7,rotation:240,duration:.5,ease:'sine.inOut'},{x:dx,y:dy,scale:d.width*1.42/o.width,rotation:720,duration:.6,ease:'power2.in'}],onUpdate:()=>estela(v,4)},.25) };
+   .to(v,{keyframes:[{x:dx*.4+lado2*W*.28,y:dy*.35-40,scale:.7,rotation:240,duration:.5,ease:'sine.inOut'},{x:dx,y:dy,scale:d.width*1.15/o.width,rotation:720,duration:.6,ease:'power2.in'}],onUpdate:()=>estela(v,4)},.25) };
 // La esfera se carga de luz, sale del árbol girando y se convierte en cámara
-const abre=(e,i)=>{ if(cam.open)return; cual=i; contando=false; $('cuenta').textContent=''; T.inert=true; document.body.style.overflow='hidden'; cv.className='cine'; cam.show(); abreCam();
+const abre=(e,i)=>{ if(cam.open)return; cual=i; contando=false; $('cuenta').textContent=''; T.inert=true; document.body.style.overflow='hidden'; cv.className='cine'; cierraCompa(); cam.show(); abreCam();
   if(!mueve)return;
   const q=e.querySelector('.bola').getBoundingClientRect(),x=q.x+q.width/2,y=q.y+q.height/2,t=q.width*1.3;
   G.set('#bola,#caja',{clearProps:'all'}); const o=$('bola').getBoundingClientRect(),ox=o.x+o.width/2-x,oy=o.y+o.height/2-y;
@@ -465,7 +487,66 @@ const abre=(e,i)=>{ if(cam.open)return; cual=i; contando=false; $('cuenta').text
    .set('#bola',{opacity:1}).fromTo('#bola',{scale:.7},{scale:1,duration:.9,ease:'elastic.out(1.3,.35)'})
    .to('#rayos',{opacity:1,duration:.5},'<').fromTo('#caja>:not(#bola)',{opacity:0,y:26},{opacity:1,y:0,duration:.45,stagger:.08,ease:'back.out(2)'},'<.1') };
 esf.forEach((e,i)=>pulsa(e,()=>abre(e,i)));
-if(mueve)G.fromTo('.esf .ico',{scale:.86},{scale:1.12,transformOrigin:'50% 50%',duration:.7,yoyo:true,repeat:-1,stagger:.18,ease:'sine.inOut'});
+
+/* ---------- El árbol de todos ----------
+   Las fotos aprobadas llegan de /api/fotos. Ocupan hasta 12 de las 16 esferas; si hay más,
+   se turnan y siempre quedan esferas libres para gente nueva. */
+const LIBRES=4, mias=new Set(), puestas=new Map(), propias=new Set(); let cola=[],todas=[],servidor=null,ultimaVez=Date.now();
+const urlFoto=id=>'api/foto?id='+encodeURIComponent(id);
+const mia=(e,i)=>{ const p=puestas.get(i); if(p){puestas.delete(i);cola.push(p.id)} mias.add(i); e.classList.remove('ajena') };
+const vacia=i=>{ puestas.delete(i); const e=esf[i]; e.classList.remove('con','on','ajena'); e.querySelector('.tam').removeAttribute('transform') };
+const cuelga=(i,id)=>{ puestas.set(i,{id,t:Date.now()}); const im=new Image(); im.onload=()=>{ if(puestas.get(i)?.id!==id||mias.has(i))return; const e=esf[i],v=e.querySelector('.vuelta');
+    const pon=()=>{ if(puestas.get(i)?.id!==id||mias.has(i))return; e.querySelector('image').setAttribute('href',im.src);e.classList.add('con','on','ajena');e.querySelector('.tam').setAttribute('transform','translate(0 2) scale(1.15)');e.setAttribute('aria-label','Selfie de un compañero. Toca para poner la tuya') };
+    if(!mueve||!abierto)return pon();
+    G.timeline().to(v,{scaleX:0,transformOrigin:'50% 50%',duration:.28,ease:'power2.in'}).add(()=>{pon();if(scrollY<H*.7&&!cam.open)estalla(...centro(e),14,.5)}).to(v,{scaleX:1,duration:.5,ease:'back.out(2.2)'}) };
+  im.onerror=()=>{ if(puestas.get(i)?.id===id)puestas.delete(i) }; im.src=urlFoto(id) };
+const turno2=()=>{ let espera2=4200; if(!document.hidden&&!cam.open&&cola.length){
+    const libres=esf.map((_,i)=>i).filter(i=>!puestas.has(i)&&!mias.has(i)&&!esf[i].classList.contains('on'));
+    if(libres.length>LIBRES){ cuelga(elige(libres),cola.shift()); espera2=320 }
+    else if(puestas.size){ const[i,v]=[...puestas].sort((a,b)=>a[1].t-b[1].t)[0]; cola.push(v.id); cuelga(i,cola.shift()) } }
+  setTimeout(turno2,espera2) };
+const trae=async()=>{ try{ const q=await fetch('api/fotos',{headers:{accept:'application/json'}}); if(!q.ok)throw 0; const d=await q.json(); if(!Array.isArray(d.fotos))throw 0; servidor=d;
+    const hay=new Set(d.fotos), nuevas=d.fotos.filter(id=>!todas.includes(id)&&!propias.has(id)); todas=d.fotos;
+    for(const[i,p]of[...puestas])if(!hay.has(p.id))vacia(i);
+    cola=[...nuevas,...cola.filter(id=>hay.has(id))];                       // las nuevas entran primero
+    $('galeria').hidden=!todas.length; $('galeria').textContent=todas.length===1?'Ver la foto':`Ver ${todas.length} fotos`;
+  }catch{ servidor=servidor||false } };
+trae().then(()=>setTimeout(turno2,900));
+// se actualiza cada minuto mientras alguien usa la página
+addEventListener('pointerdown',()=>ultimaVez=Date.now(),{passive:true});
+setInterval(()=>{ if(servidor&&!document.hidden&&Date.now()-ultimaVez<6e5)trae() },6e4);
+
+// Compartir es decisión de cada persona
+let porCompartir='';
+const trasSelfie=url=>{ if(!fin){fin=true;setTimeout(enciende,calma?0:2200)} if(!servidor)return; porCompartir=url;
+  setTimeout(()=>{ if(cam.open||porCompartir!==url)return; $('compaimg').src=url; $('compat').textContent='¿La ponemos en el árbol de todos?';
+    $('compap').textContent=`La verá quien abra este enlace${servidor.directo?'':', cuando Sistemas la apruebe'}. Se borra sola a los ${servidor.dias} días.`;
+    $('comparte').hidden=false;$('comparte').disabled=false;$('comparte').textContent='Sí, compartirla';$('nocomparte').textContent='Solo para mí';$('compa').hidden=false;anima($('compa').firstElementChild,'tada');
+    if(mueve)G.fromTo('#compa',{xPercent:-50,x:0,y:260,opacity:0},{y:0,opacity:1,duration:.7,ease:'back.out(1.5)'}) },calma?300:4200) };
+const cierraCompa=()=>{ porCompartir='';$('compa').hidden=true };
+$('nocomparte').onclick=cierraCompa;
+$('comparte').onclick=async()=>{ const b=$('comparte'),url=porCompartir; if(!url||b.disabled)return; b.disabled=true;b.textContent='Enviando';
+  try{ const im=new Image(); im.src=url; await im.decode(); const c=document.createElement('canvas');c.width=c.height=400;c.getContext('2d').drawImage(im,0,0,400,400);
+    const q=await fetch('api/fotos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({foto:c.toDataURL('image/jpeg',.82),acepta:true})}),d=await q.json().catch(()=>({}));
+    if(!q.ok)throw new Error(d.error||'No se pudo enviar'); propias.add(d.id);
+    $('compat').textContent='¡Enviada!';$('compap').textContent=d.publicada?'Ya está en el árbol de todos.':'Aparecerá en el árbol de todos cuando Sistemas la apruebe.';b.hidden=true;$('nocomparte').textContent='Listo'; const[x,y]=centro($('compaimg'));onda(x,y);estalla(x,y,80,1.2);tin(1568);
+    setTimeout(()=>{if(porCompartir===url)cierraCompa()},6000);
+  }catch(err){ $('compap').textContent=(err.message==='Failed to fetch'||!err.message?'No hay conexión':err.message)+'. Tu selfie sigue en tu celular; puedes intentarlo otra vez.'; b.disabled=false;b.textContent='Reintentar' } };
+const muro=$('muro');
+$('galeria').onclick=()=>{ $('lista').innerHTML=todas.map(id=>`<div><img loading="lazy" alt="Selfie de un compañero" src="${urlFoto(id)}"></div>`).join(''); muro.showModal(); if(mueve)G.fromTo('#lista div',{scale:0,rotation:()=>azar(-40,40)},{scale:1,rotation:0,duration:.6,stagger:{each:.04,amount:.8},ease:'back.out(2)'}) };
+$('cerrar').onclick=()=>muro.close();
+
+/* ---------- Invitación: una mano señala las esferas libres ---------- */
+const libre=()=>{ const v=esf.map((_,i)=>i).filter(i=>!esf[i].classList.contains('on')); return v.length?elige(v):null };
+$('cta').onclick=()=>{ let i=libre(); if(i===null){const p=[...puestas].sort((a,b)=>a[1].t-b[1].t)[0];i=p?p[0]:0} abre(esf[i],i) };
+if(mueve){ let en=null;
+  G.fromTo('#cta',{scale:1},{scale:1.06,duration:.55,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  const senala=()=>{ const i=libre(); if(i===null||!abierto||cam.open||T.inert||document.hidden||mias.size){ G.to('#mano',{opacity:0,duration:.3}); return G.delayedCall(mias.size?12:1.5,senala) }
+    const[x,y]=POS[i]; if(en===null)G.set('#mano',{x:200,y:330}); en=i;
+    G.timeline({onComplete:senala}).to('#mano',{x,y:y+4,opacity:1,duration:.8,ease:'power2.inOut'}).to('#dedo',{scale:.8,transformOrigin:'30% 0%',duration:.16,yoyo:true,repeat:1})
+      .fromTo('#toque',{scale:.4,opacity:1},{scale:2.8,opacity:0,transformOrigin:'50% 50%',duration:.7},'<.1').fromTo(esf[i].querySelector('.vuelta'),{scale:1},{scale:1.28,transformOrigin:'50% 50%',duration:.2,yoyo:true,repeat:1},'<').to({},{duration:.7}) };
+  G.delayedCall(6,senala) }
+if(mueve)G.fromTo('.esf .camo',{scale:.88},{scale:1.14,transformOrigin:'50% 50%',duration:.7,yoyo:true,repeat:-1,stagger:.18,ease:'sine.inOut'});
 let brillo;
 function enciende(){
   $('punta').setAttribute('fill','#ffd766'); document.querySelectorAll('.foco').forEach(x=>x.style.opacity=1);
@@ -491,7 +572,7 @@ R.onclick=()=>{ if(abierto)return;abierto=true;musica(true); if(!mueve)return li
    .to(R,{opacity:0,duration:.6},'-=.25').add(listo)
    .from('.capa',{scale:0,transformOrigin:'50% 100%',duration:.8,stagger:.16,ease:'back.out(1.7)'},'<')
    .from('#estrella',{y:-260,rotation:360,transformOrigin:'50% 50%',duration:1,ease:'bounce.out'},'<.4')
-   .from('.esf',{scale:0,duration:.6,stagger:.09,ease:'back.out(2.5)'},'<.2').from('.foco',{opacity:0,duration:.3,stagger:.015},'<').from('#cajas',{y:-200,opacity:0,duration:.8,ease:'bounce.out'},'<').add(vuela)
+   .from('.esf',{scale:0,duration:.6,stagger:.05,ease:'back.out(2.5)'},'<.2').from('.foco',{opacity:0,duration:.3,stagger:.015},'<').from('#cajas',{y:-200,opacity:0,duration:.8,ease:'bounce.out'},'<').add(vuela)
    .from('.ent',{y:-40,opacity:0,duration:.7,stagger:.15,ease:'back.out(2)'},'<-.4') };
 $('otra').onclick=()=>{musica(false);cierra()};
 cierra();

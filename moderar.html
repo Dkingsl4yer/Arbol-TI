@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Aprobar selfies</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#3b0a10;font:17px/1.45 system-ui,sans-serif}
+header{background:#c4141f;color:#fff;padding:18px 16px}
+h1{font-size:26px;margin:0}main{max-width:900px;margin:auto;padding:18px 16px 60px}
+h2{font-size:21px;margin:26px 0 10px;color:#0b6b3a}
+input{display:block;width:100%;font:inherit;padding:12px;border:2px solid #0b6b3a;border-radius:10px;margin:6px 0 12px}
+button{font:700 16px system-ui,sans-serif;border:0;border-radius:12px;min-height:46px;padding:0 16px;cursor:pointer;background:#0b6b3a;color:#fff}
+button.no{background:#fff;color:#c4141f;border:2px solid #c4141f}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #e0a400;outline-offset:2px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.f{border:1px solid #dcebe4;border-radius:14px;padding:10px;display:grid;gap:8px}
+.f img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#dcebe4}
+.f small{text-align:center}.fila{display:flex;gap:10px;flex-wrap:wrap}[hidden]{display:none!important}
+#aviso{min-height:1.5em;font-weight:700;color:#c4141f}
+</style></head><body>
+<header><h1>Aprobar selfies del árbol</h1></header>
+<main>
+  <form id="entrar"><label for="clave">Clave de administrador</label><input id="clave" type="password" autocomplete="current-password" required><button>Entrar</button></form>
+  <p id="aviso" aria-live="polite"></p>
+  <div id="panel" hidden>
+    <div class="fila"><button id="act">Buscar nuevas</button><button id="todas">Aprobar todas</button></div>
+    <h2 id="tp"></h2><div class="g" id="pend"></div>
+    <h2 id="ta"></h2><div class="g" id="apro"></div>
+  </div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i); let clave='',pendientes=[];
+const pide=async(u,o={})=>{ const r=await fetch(u,{...o,headers:{'x-clave':encodeURIComponent(clave),...(o.body?{'Content-Type':'application/json'}:{})}}); if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'No se pudo conectar'); return r };
+const urls=new Map();
+const ver=async(img,id)=>{ try{ if(!urls.has(id))urls.set(id,URL.createObjectURL(await(await pide('api/moderar?id='+id)).blob())); img.src=urls.get(id) }catch{ img.alt='No se pudo cargar' } };
+const boton=(t,c,f)=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=f;return b};
+const accion=async(a,ids)=>{ document.querySelectorAll('#panel button').forEach(b=>b.disabled=true); try{ await pide('api/moderar',{method:'POST',body:JSON.stringify({accion:a,ids})}); await carga(); $('aviso').textContent=a==='aprobar'?'Aprobada. Se verá en el árbol en uno o dos minutos.':'Borrada.' }catch(e){$('aviso').textContent=e.message} document.querySelectorAll('#panel button').forEach(b=>b.disabled=false);$('todas').disabled=!pendientes.length };
+const tarjeta=(id,nueva)=>{ const d=document.createElement('div');d.className='f';const i=document.createElement('img');i.alt='Selfie';ver(i,id);const s=document.createElement('small');s.textContent=new Date(parseInt(id.split('-')[0],36)).toLocaleString('es-PE',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});d.append(i,s);
+  if(nueva)d.append(boton('Aprobar','',()=>accion('aprobar',[id]))); const x=boton(nueva?'Rechazar':'Quitar','no',()=>{ if(x.dataset.s)accion('borrar',[id]);else{x.dataset.s=1;x.textContent='¿Borrar? Toca otra vez';setTimeout(()=>{delete x.dataset.s;x.textContent=nueva?'Rechazar':'Quitar'},4000)} }); d.append(x); return d };
+const carga=async()=>{ const d=await(await pide('api/moderar')).json(); pendientes=d.pendientes; $('tp').textContent=d.pendientes.length?`Por aprobar: ${d.pendientes.length}`:'No hay fotos por aprobar'; $('ta').textContent=`En el árbol: ${d.aprobadas.length}`; $('pend').replaceChildren(...d.pendientes.map(i=>tarjeta(i,true)));$('apro').replaceChildren(...d.aprobadas.map(i=>tarjeta(i,false)));$('todas').disabled=!d.pendientes.length };
+$('entrar').onsubmit=async e=>{ e.preventDefault(); clave=$('clave').value; $('aviso').textContent='Entrando'; try{ await carga();$('entrar').hidden=true;$('panel').hidden=false;$('clave').value='';$('aviso').textContent='' }catch(x){$('aviso').textContent=x.message} };
+$('act').onclick=()=>{$('aviso').textContent='';carga().catch(e=>$('aviso').textContent=e.message)};
+$('todas').onclick=()=>pendientes.length&&accion('aprobar',pendientes.slice(0,200));
+}
+</script></body></html>
