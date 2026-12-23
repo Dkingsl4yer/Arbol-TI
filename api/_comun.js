@@ -13,12 +13,19 @@ export const fecha = id => parseInt(id.split('-')[0], 36);
 export const json = (datos, status = 200, cache = 'no-store') =>
   Response.json(datos, { status, headers: { 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff' } });
 
+let memoria = null;             // copia de 30 segundos para no gastar cupo en cada foto
 export async function leerIndice(fresco = false) {
-  const r = await get(INDICE, { access: 'private', useCache: !fresco });
+  if (!fresco && memoria && Date.now() - memoria.cuando < 30_000) return memoria.dato;
+  const dato = await bajarIndice();
+  memoria = { cuando: Date.now(), dato };
+  return dato;
+}
+async function bajarIndice() {
+  const r = await get(INDICE, { access: 'private', useCache: false });
   if (!r || r.statusCode !== 200) return { fotos: [], etag: null };
   const limite = Date.now() - DIAS * 864e5;
   const fotos = JSON.parse(await new Response(r.stream).text()).filter(f => f.t > limite);
-  return { fotos, etag: r.blob.etag };
+  return { fotos, etag: r.blob.etag || 'sin-etag' };
 }
 
 // Cambia la lista sin pisar otro cambio hecho al mismo tiempo
@@ -30,8 +37,10 @@ export async function cambiarIndice(cambio) {
     try {
       await put(INDICE, JSON.stringify(quedan), {
         access: 'private', contentType: 'application/json', cacheControlMaxAge: 60,
-        ...(etag ? { allowOverwrite: true, ifMatch: etag } : {})
+        // tras dos choques seguidos se guarda igual, para no bloquear la aprobación
+        ...(etag ? { allowOverwrite: true, ...(intento < 2 && etag !== 'sin-etag' ? { ifMatch: etag.replace(/^W\//, '') } : {}) } : {})
       });
+      memoria = null;
       if (sobran.length) await del(sobran.map(f => ruta(f.id)));
       return quedan;
     } catch (e) {

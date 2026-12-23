@@ -20,7 +20,7 @@ export async function GET(request) {
     return json({ pendientes: ids.filter(i => !ok.has(i)).sort(), aprobadas: fotos.map(f => f.id) });
   } catch (e) {
     console.error(e);
-    return json({ error: 'El almacén no responde. Revisa que Blob esté conectado al proyecto.' }, 503);
+    return json({ error: 'El almacén no responde. Revisa que Blob esté conectado al proyecto.', detalle: e?.name || 'Error' }, 503);
   }
 }
 
@@ -39,6 +39,6 @@ export async function POST(request) {
     return json({ ok: true });
   } catch (e) {
     console.error(e);
-    return json({ error: 'No se pudo completar' }, 503);
+    return json({ error: 'No se pudo completar', detalle: e?.name || 'Error' }, 503);
   }
 }

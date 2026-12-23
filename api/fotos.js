@@ -9,7 +9,7 @@ export async function GET() {
     return json({ directo: directo(), dias: DIAS, fotos: fotos.map(f => f.id) }, 200, 'public, max-age=0, s-maxage=60, stale-while-revalidate=120');
   } catch (e) {
     console.error(e);
-    return json({ error: 'El almacén no está listo' }, 503);
+    return json({ error: 'El almacén no está listo', detalle: e?.name || 'Error' }, 503);
   }
 }
 
@@ -31,6 +31,6 @@ export async function POST(request) {
     return json({ id, publicada: directo() }, 201);
   } catch (e) {
     console.error(e);
-    return json({ error: 'No se pudo guardar la foto' }, 503);
+    return json({ error: 'No se pudo guardar la foto', detalle: e?.name || 'Error' }, 503);
   }
 }
