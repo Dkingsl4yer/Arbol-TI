@@ -594,38 +594,35 @@ addEventListener('keydown',e=>{ if(e.key==='Escape')guarda() });
 esf.forEach((e,i)=>pulsa(e,()=>e.classList.contains('con')?mira(e,i):abre(e,i)));
 
 /* ---------- El árbol de todos ----------
-   Las fotos aprobadas llegan de /api/fotos. Ocupan hasta 12 de las 16 esferas; si hay más,
-   se turnan y siempre quedan esferas libres para gente nueva. */
-const LIBRES=4, mias=new Set(), puestas=new Map(), propias=new Set(); let cola=[],todas=[],ultimaVez=Date.now();
+   Las fotos llegan de /api/fotos, de la más nueva a la más antigua. El árbol muestra siempre
+   las 16 más nuevas: cuando entra una y no hay lugar, sale la más antigua. */
+const mias=new Set(), puestas=new Map(), propias=new Set(); let todas=[],ultimaVez=Date.now();
 const urlFoto=id=>'api/foto?id='+encodeURIComponent(id);
-const mia=(e,i)=>{ const p=puestas.get(i); if(p){puestas.delete(i);cola.push(p.id)} mias.add(i); e.classList.remove('ajena') };
+const mia=(e,i)=>{ const p=puestas.get(i); if(p)puestas.delete(i); mias.add(i); e.classList.remove('ajena') };
 const vacia=i=>{ puestas.delete(i); const e=esf[i]; e.classList.remove('con','on','ajena'); e.querySelector('.tam').removeAttribute('transform') };
+const fallos=new Map();
 const cuelga=(i,id)=>{ puestas.set(i,{id,t:Date.now()}); const im=new Image(); im.onload=()=>{ if(puestas.get(i)?.id!==id||mias.has(i))return; const e=esf[i],v=e.querySelector('.vuelta');
     const pon=()=>{ if(puestas.get(i)?.id!==id||mias.has(i))return; e.querySelector('image').setAttribute('href',im.src);e.classList.add('con','on','ajena');e.querySelector('.tam').setAttribute('transform','translate(0 2) scale(1.15)');e.setAttribute('aria-label','Selfie de un compañero. Toca para verla') };
     if(!mueve||!abierto)return pon();
     G.timeline().to(v,{scaleX:0,transformOrigin:'50% 50%',duration:.28,ease:'power2.in'}).add(()=>{pon();if(scrollY<H*.7&&!cam.open)estalla(...centro(e),14,.5)}).to(v,{scaleX:1,duration:.5,ease:'back.out(2.2)'}) };
-  im.onerror=()=>{ if(puestas.get(i)?.id===id)puestas.delete(i) }; im.src=urlFoto(id) };
-const turno2=()=>{ let espera2=4200; if(!document.hidden&&!cam.open&&!ver.open&&cola.length){
-    const libres=esf.map((_,i)=>i).filter(i=>!puestas.has(i)&&!mias.has(i)&&!esf[i].classList.contains('on'));
-    if(libres.length>LIBRES){ cuelga(elige(libres),cola.shift()); espera2=320 }
-    else if(puestas.size){ const[i,v]=[...puestas].sort((a,b)=>a[1].t-b[1].t)[0]; cola.push(v.id); cuelga(i,cola.shift()) } }
-  setTimeout(turno2,espera2) };
-// una foto recién llegada entra de inmediato, con destello
-const llega=id=>{ if(ver.open){cola.unshift(id);return} const libres=esf.map((_,i)=>i).filter(i=>!puestas.has(i)&&!mias.has(i)&&!esf[i].classList.contains('on')); let i;
-  if(libres.length>LIBRES||!puestas.size)i=elige(libres); else{ const[k,v]=[...puestas].sort((a,b)=>a[1].t-b[1].t)[0]; cola.push(v.id); i=k }
-  if(i===undefined){cola.unshift(id);return} cuelga(i,id);
-  if(mueve&&abierto&&!cam.open&&scrollY<H*.7){const[x,y]=centro(esf[i]);junta(x,y,30);setTimeout(()=>{onda(x,y);estalla(x,y,50,1);tin(1318)},420)} };
+  im.onerror=()=>{ const f=(fallos.get(id)||0)+1; fallos.set(id,f); if(puestas.get(i)?.id===id)vacia(i) }; im.src=urlFoto(id) };
+// deja en el árbol exactamente las fotos que tocan; las recién llegadas entran con destello
+const acomoda=nuevas=>{ if(cam.open||ver.open)return;
+  const quiere=todas.filter(id=>!propias.has(id)&&(fallos.get(id)||0)<5).slice(0,esf.length-mias.size), va=new Set(quiere), estan=new Set([...puestas.values()].map(p=>p.id));
+  const salen=[...puestas].filter(([,p])=>!va.has(p.id)).map(([i])=>i), libres=esf.map((_,i)=>i).filter(i=>!puestas.has(i)&&!mias.has(i)).sort(()=>Math.random()-.5);
+  quiere.filter(id=>!estan.has(id)).forEach((id,k)=>{ const i=libres.length?libres.pop():salen.shift(); if(i===undefined)return; puestas.set(i,{id,t:0});
+    setTimeout(()=>{ if(puestas.get(i)?.id!==id)return; cuelga(i,id);
+      if(nuevas.includes(id)&&mueve&&abierto&&!cam.open&&!ver.open&&scrollY<H*.7){const[x,y]=centro(esf[i]);junta(x,y,30);setTimeout(()=>{onda(x,y);estalla(x,y,50,1);tin(1318)},420)} },k*140) });
+  salen.forEach(vacia) };
 let pidiendo=null;
 const trae=()=>pidiendo||(pidiendo=(async()=>{ let n=-1; const primera=!servidor;
   try{ const q=await fetch('api/fotos',{headers:{accept:'application/json'}}); if(!q.ok)throw 0; const d=await q.json(); if(!Array.isArray(d.fotos))throw 0; servidor=d;
-    const hay=new Set(d.fotos), nuevas=d.fotos.filter(id=>!todas.includes(id)&&!propias.has(id)); todas=d.fotos; n=nuevas.length;
-    for(const[i,p]of[...puestas])if(!hay.has(p.id))vacia(i);
-    cola=cola.filter(id=>hay.has(id));
-    if(primera)cola=[...nuevas,...cola]; else{ cola=[...nuevas.slice(4),...cola]; nuevas.slice(0,4).forEach((id,k)=>setTimeout(()=>llega(id),k*350)) }
+    const nuevas=d.fotos.filter(id=>!todas.includes(id)&&!propias.has(id)); todas=d.fotos; n=nuevas.length;
+    acomoda(primera?[]:nuevas);
     $('galeria').setAttribute('display',todas.length?'inline':'none'); $('cuantas').textContent=todas.length===1?'Ver la foto':`Ver ${todas.length} fotos`; $('galeria').setAttribute('aria-label',$('cuantas').textContent); $('refresca').removeAttribute('display');
   }catch{ servidor=servidor||false }
   pidiendo=null; return n })());
-trae().then(()=>setTimeout(turno2,900));
+trae();
 // consulta cada 4 segundos mientras se usa la página y cada 30 si nadie la toca
 const ronda=()=>setTimeout(async()=>{ if(!document.hidden&&servidor)await trae(); ronda() },Date.now()-ultimaVez<3e5?4000:30000);
 ronda(); document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&servidor){ultimaVez=Date.now();trae()} });
@@ -657,7 +654,8 @@ $('cerrar').onclick=()=>muro.close();
 
 /* ---------- Invitación: una mano señala las esferas libres ---------- */
 const libre=()=>{ const v=esf.map((_,i)=>i).filter(i=>!esf[i].classList.contains('on')); return v.length?elige(v):null };
-const vacante=()=>{ let i=libre(); if(i===null){const p=[...puestas].sort((a,b)=>a[1].t-b[1].t)[0];i=p?p[0]:0} return i };
+const vacante=()=>{ let i=libre(); if(i===null){const p=[...puestas].sort((a,b)=>todas.indexOf(b[1].id)-todas.indexOf(a[1].id))[0];i=p?p[0]:0}   // árbol lleno: se usa la esfera de la foto más antigua
+  return i };
 $('cta').onclick=()=>{ const i=vacante(); abre(esf[i],i) };
 $('sube').onclick=()=>$('delcel').click();   // abre la galería del celular sin pasar por la cámara
 if(mueve){ let en=null;
