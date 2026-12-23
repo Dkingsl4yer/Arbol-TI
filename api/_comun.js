@@ -1,11 +1,13 @@
 // Funciones compartidas. El guion bajo evita que Vercel lo publique como ruta.
 import { put, get, list, del } from '@vercel/blob';
+import { dangerouslyDeleteByTag } from '@vercel/functions';
 import { createHash, timingSafeEqual } from 'node:crypto';
 
 export const DIAS = 15;          // las fotos se borran solas después de estos días
 export const MAX_FOTOS = 200;    // fotos aprobadas que se conservan a la vez
 const INDICE = 'indice.json';    // lista de fotos aprobadas: [{ id, t }], la más nueva primero
 
+export const ETIQUETA = 'lista-fotos';   // marca de caché de la lista: se borra al publicar o quitar una foto
 export const directo = () => process.env.PUBLICAR_DIRECTO === 'si';
 export const esId = id => typeof id === 'string' && /^[a-z0-9]{8,9}-[a-f0-9]{24}$/.test(id);
 export const ruta = id => `fotos/${id}.jpg`;
@@ -41,6 +43,8 @@ export async function cambiarIndice(cambio) {
         ...(etag ? { allowOverwrite: true, ...(intento < 2 && etag !== 'sin-etag' ? { ifMatch: etag.replace(/^W\//, '') } : {}) } : {})
       });
       memoria = null;
+      // los demás celulares ven el cambio en su siguiente consulta, sin esperar a que venza la caché
+      await dangerouslyDeleteByTag(ETIQUETA).catch(e => console.error('caché', e));
       if (sobran.length) await del(sobran.map(f => ruta(f.id)));
       return quedan;
     } catch (e) {

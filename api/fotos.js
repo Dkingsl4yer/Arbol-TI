@@ -1,12 +1,15 @@
 import { put } from '@vercel/blob';
 import { randomBytes } from 'node:crypto';
-import { DIAS, directo, json, leerIndice, cambiarIndice, ruta, demasiado, ip } from './_comun.js';
+import { DIAS, ETIQUETA, directo, json, leerIndice, cambiarIndice, ruta, demasiado, ip } from './_comun.js';
 
 // Lista de fotos aprobadas
 export async function GET() {
   try {
-    const { fotos } = await leerIndice();
-    return json({ directo: directo(), dias: DIAS, fotos: fotos.map(f => f.id) }, 200, 'public, max-age=0, s-maxage=60, stale-while-revalidate=120');
+    const { fotos } = await leerIndice(true);
+    const r = json({ directo: directo(), dias: DIAS, fotos: fotos.map(f => f.id) }, 200, 'public, max-age=0, must-revalidate');
+    r.headers.set('Vercel-CDN-Cache-Control', 'max-age=60');
+    r.headers.set('Vercel-Cache-Tag', ETIQUETA);
+    return r;
   } catch (e) {
     console.error(e);
     return json({ error: 'El almacén no está listo', detalle: e?.name || 'Error' }, 503);
