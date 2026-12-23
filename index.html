@@ -240,7 +240,8 @@ h1,h2,header p,.col>p,.btn,#deseo{position:relative;z-index:31}
 #caja{position:relative;width:min(100%,400px)}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
 #cuenta{position:absolute;inset:0;display:grid;place-items:center;z-index:2;font:400 min(44vw,190px)/1 "Berkshire Swash",Georgia,serif;text-shadow:0 .04em 0 var(--rojo2),0 0 40px #0008;pointer-events:none}
-#acc{min-height:80px}
+#acc{min-height:132px;display:grid;align-content:center}
+#f3 .btn{width:100%;justify-content:center;background:var(--luz);color:var(--rojo2);font-size:19px;min-height:58px}
 .onda{position:fixed;z-index:49;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;border:7px solid;pointer-events:none}
 .viaja{position:fixed;z-index:48;pointer-events:none}svg.viaja{overflow:visible}img.viaja{overflow:hidden;object-fit:cover}
 #nieve.cine{z-index:49}
@@ -265,13 +266,14 @@ h1,h2,header p,.col>p,.btn,#deseo{position:relative;z-index:31}
   <h2 id="camt">Tu selfie en el árbol</h2>
   <div id="bola"><video id="vid" playsinline muted autoplay hidden></video><img id="toma" alt="Tu foto" hidden><span id="cuenta" aria-live="assertive"></span><span id="aviso" aria-live="polite">Abriendo tu cámara</span></div>
   <div id="acc"><div class="fila" id="f1"><button class="btn" id="dispara">Tomar selfie</button><button class="lin" id="gira">Girar cámara</button></div>
-  <div class="fila" id="f2"><input type="file" id="archivo" accept="image/*" capture="user"><label class="btn" for="archivo">Abrir cámara</label></div></div>
+  <div class="fila" id="f2"><input type="file" id="archivo" accept="image/*" capture="user"><label class="btn" for="archivo">Abrir cámara</label></div>
+  <div class="fila" id="f3"><button class="btn" id="todos">Subirla al árbol de todos</button><button class="lin" id="solo">Solo para mí</button></div></div>
   <button class="lin" id="sinfoto">Seguir sin foto</button>
-  <small>Tu selfie se queda en tu celular, salvo que tú elijas compartirla.</small>
+  <small id="nota"></small>
   </div><div id="flash"></div>
 </dialog>
 <style>
-#compa{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:46;width:min(100vw - 24px,420px);background:#fff;color:var(--tinta);border-radius:22px;padding:18px;box-shadow:0 0 0 5px var(--luz),0 16px 50px #0009;display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 14px;align-items:center}
+#compa{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:46;width:min(100vw - 24px,420px);background:#fff;color:var(--tinta);border-radius:22px;padding:18px;box-shadow:0 0 0 5px var(--luz),0 16px 50px #0009;display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 14px;align-items:center}
 #compa[hidden]{display:none}
 #compa img{width:84px;height:84px;border-radius:50%;border:4px solid var(--rojo);object-fit:cover}
 #compa b{font:400 24px/1.1 "Berkshire Swash",Georgia,serif;color:var(--rojo)}
@@ -285,7 +287,7 @@ h1,h2,header p,.col>p,.btn,#deseo{position:relative;z-index:31}
 #lista img{display:block;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff;background:var(--verde2)}
 #cerrar{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--rojo);font-size:28px;line-height:1;z-index:1}
 </style>
-<div id="compa" role="dialog" aria-labelledby="compat" hidden><img id="compaimg" alt="Tu selfie"><b id="compat">¿La ponemos en el árbol de todos?</b><p id="compap"></p><div class="fila"><button class="btn" id="comparte">Sí, compartirla</button><button class="lin2" id="nocomparte">Solo para mí</button></div></div>
+<div id="compa" role="dialog" aria-labelledby="compat" hidden><img id="compaimg" alt="Tu selfie"><b id="compat"></b><p id="compap"></p><div class="fila"><button class="btn" id="comparte">Reintentar</button><button class="lin2" id="nocomparte">Solo para mí</button></div></div>
 <dialog id="muro" aria-labelledby="murot"><button id="cerrar" aria-label="Cerrar">×</button><h2 id="murot">Las selfies de Crops</h2><p>¿Quieres quitar la tuya? Avísale a Sistemas.</p><div id="lista"></div></dialog>
 <canvas id="nieve" aria-hidden="true"></canvas>
 
@@ -370,7 +372,7 @@ const suelta=n=>{ const q=$('trineo').getBoundingClientRect(); for(let i=0;i<n;i
 const lluvia=n=>{ for(let i=0;i<n;i++)chispas.push({x:azar(0,W),y:azar(-H*.7,-20),vx:azar(-.6,.6),vy:azar(1,3),r:azar(9,16),t:3.2,g:azar(0,6),c:elige(['#fff','#12864b','#e32b34'])}) };
 const vuela=()=>{ if(!mueve||volando)return; G.killTweensOf(vuela);
   if(document.hidden||scrollY>H*.6){G.delayedCall(2,vuela);return}      // solo vuela donde se ve
-  volando=true; const w=Math.min(520,W*.84),h=w*.282,cab=document.querySelector('#arbol header').getBoundingClientRect().bottom+scrollY,y=abierto?cab+azar(6,26):H*.44,med=(W-w)/2; let k=0;
+  volando=true; const w=Math.min(520,W*.84),h=w*.282,cab=document.querySelector('#arbol header').getBoundingClientRect().bottom+scrollY,y=abierto?cab+azar(6,26):Math.max(H*.44,R.querySelector('.arriba').getBoundingClientRect().bottom+22),med=(W-w)/2; let k=0;
   [0,130,260,420,550,680].forEach((t,i)=>setTimeout(()=>tin(i%2?2093:1760),t));
   G.set('#trineo',{width:w,height:h,x:-w-20,y:y+14,rotation:-4,visibility:'visible'});
   vueloTL=G.timeline({onUpdate(){ const q=$('trineo').getBoundingClientRect(); if(++k%2===0)chispas.push({x:q.x+8,y:q.y+q.height*.75+azar(-8,8),vx:azar(-1.5,0),vy:azar(-1,.6),r:azar(1.5,4),t:1,c:elige(['#ffd766','#fff'])}); if(k%50===0&&q.x>-w*.2&&q.x<W)suelta(1) },
@@ -429,16 +431,17 @@ const prende=(e,i)=>{
   estalla(...centro(e),antes?14:26,.6);
 };
 /* ---------- Foto en la esfera ---------- */
+let servidor=null;                              // datos de /api/fotos cuando el árbol compartido está activo
 const cam=$('cam'),vid=$('vid'); let cual=0,flujo=null,turno=0,lado='user',foto='',espera;
 const apaga=()=>{ turno++; flujo&&flujo.getTracks().forEach(t=>t.stop()); flujo=null; vid.srcObject=null };
 // modo: 'espera' | 'vivo' (cámara en la página) | 'nativa' (cámara o galería del celular) | 'lista'
-const modo=(m,t='')=>{ vid.hidden=m!=='vivo';$('toma').hidden=m!=='lista';$('aviso').hidden=m==='vivo'||m==='lista';$('aviso').textContent=t;$('f1').hidden=m!=='vivo';$('f2').hidden=m!=='nativa' };
+const modo=(m,t='')=>{ vid.hidden=m!=='vivo';$('toma').hidden=m!=='lista';$('aviso').hidden=m==='vivo'||m==='lista';$('aviso').textContent=t;$('f1').hidden=m!=='vivo';$('f2').hidden=m!=='nativa';$('f3').hidden=!(m==='lista'&&servidor);$('sinfoto').style.visibility=m==='lista'?'hidden':'';$('nota').textContent=m==='lista'&&servidor?`La verá quien abra este enlace${servidor.directo?'':', cuando Sistemas la apruebe'}. Se borra sola a los ${servidor.dias} días.`:'Tu selfie se queda en tu celular, salvo que tú elijas subirla.' };
 const abreCam=async()=>{ apaga(); const yo=turno; modo('espera','Abriendo tu cámara');
   try{ const f=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:lado,width:{ideal:1280},height:{ideal:960}}});
     if(yo!==turno||!cam.open){f.getTracks().forEach(t=>t.stop());return}
     flujo=f; vid.srcObject=f; const real=f.getVideoTracks()[0].getSettings().facingMode; vid.classList.toggle('espejo',(real||lado)!=='environment'); await vid.play(); if(yo===turno)modo('vivo');
   }catch(err){ if(yo!==turno)return; apaga(); modo('nativa',err&&err.name==='NotAllowedError'?'No hay permiso de cámara. Ábrela desde aquí:':'Abre la cámara de tu celular:') } };
-const recorta=(src,w,h,espejo)=>{ const c=document.createElement('canvas'),l=Math.min(w,h),n=c.width=c.height=480,x=c.getContext('2d'); if(espejo){x.translate(n,0);x.scale(-1,1)} x.drawImage(src,(w-l)/2,(h-l)/2,l,l,0,0,n,n); foto=c.toDataURL('image/jpeg',.86); $('toma').src=foto; apaga(); modo('lista'); clearTimeout(espera); espera=setTimeout(coloca,calma?600:1100) };   // se coloca sola; tocar la esfera otra vez la cambia
+const recorta=(src,w,h,espejo)=>{ const c=document.createElement('canvas'),l=Math.min(w,h),n=c.width=c.height=480,x=c.getContext('2d'); if(espejo){x.translate(n,0);x.scale(-1,1)} x.drawImage(src,(w-l)/2,(h-l)/2,l,l,0,0,n,n); foto=c.toDataURL('image/jpeg',.86); $('toma').src=foto; apaga(); modo('lista'); clearTimeout(espera); if(!servidor)espera=setTimeout(coloca,calma?600:1100) };   // con servidor, la persona elige antes de colocarla
 const onda=(x,y,c='#ffd766',n=3)=>{ if(!mueve)return; for(let i=0;i<n;i++){const o=document.createElement('div');o.className='onda';o.style.cssText=`left:${x}px;top:${y}px;color:${c}`;document.body.append(o);G.fromTo(o,{scale:.2,opacity:1},{scale:5+i*2.2,opacity:0,duration:.9+i*.2,delay:i*.12,ease:'power2.out',onComplete:()=>o.remove()})} };
 const junta=(x,y,n=60)=>{ if(calma)return; for(let i=0;i<n;i++){const g=azar(0,6.3),d=azar(110,280);chispas.push({im:{x,y},x:x+Math.cos(g)*d,y:y+Math.sin(g)*d,r:azar(1.5,4.5),t:1.2,c:elige(['#ffd766','#fff','#ff8a90','#4fd68f'])})} };
 const fuegos=n=>{ if(!mueve)return; for(let i=0;i<n;i++)setTimeout(()=>{const x=azar(W*.12,W*.88),y=azar(H*.1,H*.55);estalla(x,y,55,1.15);onda(x,y,elige(['#ffd766','#fff','#4fd68f']),1);tin(elige([784,1046,1318,1568]))},i*190) };
@@ -453,12 +456,15 @@ $('dispara').onclick=async()=>{ if(!vid.videoWidth||contando)return; contando=tr
 $('gira').onclick=()=>{ lado=lado==='user'?'environment':'user'; abreCam() };
 $('archivo').onchange=e=>{ const a=e.target.files[0]; e.target.value=''; if(!a)return; const u=URL.createObjectURL(a),im=new Image(); im.onload=()=>{recorta(im,im.naturalWidth,im.naturalHeight,false);destello();URL.revokeObjectURL(u)}; im.onerror=()=>{URL.revokeObjectURL(u);modo('nativa','No pude leer esa foto. Prueba con otra:')}; im.src=u };
 $('sinfoto').onclick=()=>{ sale(); prende(esf[cual],cual) };
+$('solo').onclick=()=>coloca();
+$('todos').onclick=()=>{ const u=foto; if(cam.open&&u){ envia(u); coloca() } };
 const sale=()=>{ clearTimeout(espera); cam.open&&cam.close() };
 const giro=mueve?G.to('#rayos',{rotation:360,duration:26,repeat:-1,ease:'none',paused:true}):null;
 cam.addEventListener('close',()=>{ clearTimeout(espera);apaga();giro&&giro.pause();T.inert=false;document.body.style.overflow='';cv.className='';esf.forEach(e=>e.style.opacity='') });
 addEventListener('pagehide',apaga); addEventListener('keydown',e=>{ if(e.key==='Escape'&&cam.open)sale() });
 // La foto baja en espiral hasta su esfera y el árbol lo celebra
-const coloca=()=>{ if(!cam.open)return; const e=esf[cual],i=cual,o=$('bola').getBoundingClientRect(),url=foto;
+let colocando=false;
+const coloca=()=>{ if(!cam.open||colocando)return; colocando=true; setTimeout(()=>colocando=false,1500); const e=esf[cual],i=cual,o=$('bola').getBoundingClientRect(),url=foto;
   const pon=()=>{ e.querySelector('image').setAttribute('href',url); e.classList.add('con'); e.querySelector('.tam').setAttribute('transform','translate(0 2) scale(1.15)') };
   mia(e,i);
   if(!mueve){ pon(); sale(); prende(e,i); return trasSelfie(url) }
@@ -471,7 +477,7 @@ const coloca=()=>{ if(!cam.open)return; const e=esf[cual],i=cual,o=$('bola').get
    .to(v,{scale:1.12,duration:.25,ease:'power2.out'},0)
    .to(v,{keyframes:[{x:dx*.4+lado2*W*.28,y:dy*.35-40,scale:.7,rotation:240,duration:.5,ease:'sine.inOut'},{x:dx,y:dy,scale:d.width*1.15/o.width,rotation:720,duration:.6,ease:'power2.in'}],onUpdate:()=>estela(v,4)},.25) };
 // La esfera se carga de luz, sale del árbol girando y se convierte en cámara
-const abre=(e,i)=>{ if(cam.open)return; cual=i; contando=false; $('cuenta').textContent=''; T.inert=true; document.body.style.overflow='hidden'; cv.className='cine'; cierraCompa(); cam.show(); abreCam();
+const abre=(e,i)=>{ if(cam.open)return; cual=i; contando=false; $('cuenta').textContent=''; T.inert=true; document.body.style.overflow='hidden'; cv.className='cine'; cierraCompa(); if(!servidor)trae(); cam.show(); abreCam();
   if(!mueve)return;
   const q=e.querySelector('.bola').getBoundingClientRect(),x=q.x+q.width/2,y=q.y+q.height/2,t=q.width*1.3;
   G.set('#bola,#caja',{clearProps:'all'}); const o=$('bola').getBoundingClientRect(),ox=o.x+o.width/2-x,oy=o.y+o.height/2-y;
@@ -491,7 +497,7 @@ esf.forEach((e,i)=>pulsa(e,()=>abre(e,i)));
 /* ---------- El árbol de todos ----------
    Las fotos aprobadas llegan de /api/fotos. Ocupan hasta 12 de las 16 esferas; si hay más,
    se turnan y siempre quedan esferas libres para gente nueva. */
-const LIBRES=4, mias=new Set(), puestas=new Map(), propias=new Set(); let cola=[],todas=[],servidor=null,ultimaVez=Date.now();
+const LIBRES=4, mias=new Set(), puestas=new Map(), propias=new Set(); let cola=[],todas=[],ultimaVez=Date.now();
 const urlFoto=id=>'api/foto?id='+encodeURIComponent(id);
 const mia=(e,i)=>{ const p=puestas.get(i); if(p){puestas.delete(i);cola.push(p.id)} mias.add(i); e.classList.remove('ajena') };
 const vacia=i=>{ puestas.delete(i); const e=esf[i]; e.classList.remove('con','on','ajena'); e.querySelector('.tam').removeAttribute('transform') };
@@ -516,22 +522,21 @@ trae().then(()=>setTimeout(turno2,900));
 addEventListener('pointerdown',()=>ultimaVez=Date.now(),{passive:true});
 setInterval(()=>{ if(servidor&&!document.hidden&&Date.now()-ultimaVez<6e5)trae() },6e4);
 
-// Compartir es decisión de cada persona
-let porCompartir='';
-const trasSelfie=url=>{ if(!fin){fin=true;setTimeout(enciende,calma?0:2200)} if(!servidor)return; porCompartir=url;
-  setTimeout(()=>{ if(cam.open||porCompartir!==url)return; $('compaimg').src=url; $('compat').textContent='¿La ponemos en el árbol de todos?';
-    $('compap').textContent=`La verá quien abra este enlace${servidor.directo?'':', cuando Sistemas la apruebe'}. Se borra sola a los ${servidor.dias} días.`;
-    $('comparte').hidden=false;$('comparte').disabled=false;$('comparte').textContent='Sí, compartirla';$('nocomparte').textContent='Solo para mí';$('compa').hidden=false;anima($('compa').firstElementChild,'tada');
-    if(mueve)G.fromTo('#compa',{xPercent:-50,x:0,y:260,opacity:0},{y:0,opacity:1,duration:.7,ease:'back.out(1.5)'}) },calma?300:4200) };
-const cierraCompa=()=>{ porCompartir='';$('compa').hidden=true };
+// Subir es decisión de cada persona. Se envía al momento y se avisa el resultado.
+const trasSelfie=()=>{ if(!fin){fin=true;setTimeout(enciende,calma?0:2200)} };
+const cierraCompa=()=>$('compa').hidden=true;
+let reloj2;
+const avisa=(url,titulo,texto,reintenta)=>{ if(cam.open)return setTimeout(()=>avisa(url,titulo,texto,reintenta),400);
+  clearTimeout(reloj2); $('compaimg').src=url;$('compat').textContent=titulo;$('compap').textContent=texto;$('comparte').hidden=!reintenta;$('comparte').onclick=reintenta||null;$('nocomparte').textContent=reintenta?'Dejarlo así':'Listo';$('compa').hidden=false;
+  if(mueve)G.fromTo('#compa',{xPercent:-50,x:0,y:-240,opacity:0},{y:0,opacity:1,duration:.6,ease:'back.out(1.5)'});
+  if(!reintenta){tin(1568);reloj2=setTimeout(cierraCompa,8000)} };
 $('nocomparte').onclick=cierraCompa;
-$('comparte').onclick=async()=>{ const b=$('comparte'),url=porCompartir; if(!url||b.disabled)return; b.disabled=true;b.textContent='Enviando';
+const envia=async url=>{ cierraCompa();
   try{ const im=new Image(); im.src=url; await im.decode(); const c=document.createElement('canvas');c.width=c.height=400;c.getContext('2d').drawImage(im,0,0,400,400);
     const q=await fetch('api/fotos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({foto:c.toDataURL('image/jpeg',.82),acepta:true})}),d=await q.json().catch(()=>({}));
-    if(!q.ok)throw new Error(d.error||'No se pudo enviar'); propias.add(d.id);
-    $('compat').textContent='¡Enviada!';$('compap').textContent=d.publicada?'Ya está en el árbol de todos.':'Aparecerá en el árbol de todos cuando Sistemas la apruebe.';b.hidden=true;$('nocomparte').textContent='Listo'; const[x,y]=centro($('compaimg'));onda(x,y);estalla(x,y,80,1.2);tin(1568);
-    setTimeout(()=>{if(porCompartir===url)cierraCompa()},6000);
-  }catch(err){ $('compap').textContent=(err.message==='Failed to fetch'||!err.message?'No hay conexión':err.message)+'. Tu selfie sigue en tu celular; puedes intentarlo otra vez.'; b.disabled=false;b.textContent='Reintentar' } };
+    if(!q.ok||!d.id)throw new Error((d.error||'El servidor no respondió bien')+` (código ${d.detalle||q.status})`);
+    propias.add(d.id); avisa(url,'¡Foto guardada!',d.publicada?'Ya está en el árbol de todos.':'Sistemas la revisará y luego saldrá en el árbol de todos.');
+  }catch(err){ avisa(url,'No se pudo guardar',(err instanceof TypeError?'Parece que no hay conexión':err.message)+'. Tu selfie sigue en tu celular.',()=>envia(url)) } };
 const muro=$('muro');
 $('galeria').onclick=()=>{ $('lista').innerHTML=todas.map(id=>`<div><img loading="lazy" alt="Selfie de un compañero" src="${urlFoto(id)}"></div>`).join(''); muro.showModal(); if(mueve)G.fromTo('#lista div',{scale:0,rotation:()=>azar(-40,40)},{scale:1,rotation:0,duration:.6,stagger:{each:.04,amount:.8},ease:'back.out(2)'}) };
 $('cerrar').onclick=()=>muro.close();
