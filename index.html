@@ -116,6 +116,7 @@ h1,h2,header p,.col>p,.btn,#deseo{position:relative;z-index:31}
 .esf:focus-visible .bola{stroke:var(--luz);stroke-width:5}
 .foco{opacity:.35}
 .esf .foto{display:none}.esf.con .foto{display:block}.esf.con .ico{display:none!important}
+#estrella{cursor:pointer;outline:none}#estrella:focus-visible #punta{stroke:#3b0a10;stroke-width:5}
 #deseo{background:#fff;color:var(--tinta);padding:2px 16px 26px;text-align:center;min-height:124px}
 #deseo>div{max-width:400px;margin:auto}
 #deseo strong{display:block;font:400 clamp(26px,7.6vw,34px)/1.15 "Berkshire Swash",Georgia,serif;color:var(--rojo);margin-bottom:6px}
@@ -146,7 +147,7 @@ h1,h2,header p,.col>p,.btn,#deseo{position:relative;z-index:31}
       <rect x="66" y="404" width="62" height="46" rx="4" fill="#d3202a"/><path d="M104 404h24v46h-24z" fill="#8c0a17" opacity=".5"/><path d="M91 404h12v46H91z" fill="#fff"/><path d="M97 404c-20-20-28-4 0 0 28-4 20-20 0 0" fill="none" stroke="#fff" stroke-width="5"/>
       <rect x="270" y="414" width="50" height="36" rx="4" fill="#fff" stroke="#dcebe4"/><path d="M270 427h50v10h-50z" fill="#0b6b3a"/><path d="M290 414h10v36h-10z" fill="#0b6b3a"/><path d="M295 414c-16-17-24-3 0 0 24-3 16-17 0 0" fill="none" stroke="#0b6b3a" stroke-width="4"/>
     </g></g>
-    <g id="estrella"><circle id="gloria" cx="200" cy="48" r="80" fill="url(#glow)" opacity="0"/><g id="ondas" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0"><path d="M176 10a34 34 0 0 1 48 0"/><path d="M163 -6a53 53 0 0 1 74 0"/></g><path id="punta" d="M200 20l8.500 19 20.500 2-15.500 14 4.500 20.500-18-10.500-18 10.500 4.500-20.500-15.500-14 20.500-2z" fill="#f3d9dc" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/></g>
+    <g id="estrella" role="button" tabindex="0" aria-label="Actualizar las fotos del árbol"><circle cx="200" cy="46" r="36" fill="transparent"/><circle id="gloria" pointer-events="none" cx="200" cy="48" r="80" fill="url(#glow)" opacity="0"/><g id="ondas" pointer-events="none" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0"><path d="M176 10a34 34 0 0 1 48 0"/><path d="M163 -6a53 53 0 0 1 74 0"/></g><path id="punta" d="M200 20l8.500 19 20.500 2-15.500 14 4.500 20.500-18-10.500-18 10.500 4.500-20.500-15.500-14 20.500-2z" fill="#ffd766" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/><g id="refresca" display="none"><path d="M238 46l10-7v14z" fill="#fff"/><rect x="246" y="30" width="112" height="32" rx="16" fill="#fff"/><path d="M270 41a7.500 7.500 0 1 0 1.500 6M271.500 37v5h-5" fill="none" stroke="#c4141f" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/><text x="314" y="51" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#c4141f">Actualizar</text></g></g>
     <g id="esferas"></g><g id="mano" pointer-events="none" opacity="0"><circle id="toque" r="16" fill="none" stroke="#fff" stroke-width="5" opacity="0"/><g id="dedo"><path d="M0 0c5 0 8 3 8 8v17l17 4c6 2 9 6 8 12l-3 16c-1 6-5 9-11 9H4c-4 0-7-2-9-5l-15-20c-3-5 2-10 7-7l5 4V8c0-5 3-8 8-8z" fill="#fff" stroke="#3b0a10" stroke-width="3" stroke-linejoin="round"/><path d="M9 30v8M17 32v7M25 34v6" stroke="#3b0a10" stroke-width="2.500" stroke-linecap="round"/></g></g>
   </svg>
   <div id="deseo"><div>
@@ -511,16 +512,31 @@ const turno2=()=>{ let espera2=4200; if(!document.hidden&&!cam.open&&cola.length
     if(libres.length>LIBRES){ cuelga(elige(libres),cola.shift()); espera2=320 }
     else if(puestas.size){ const[i,v]=[...puestas].sort((a,b)=>a[1].t-b[1].t)[0]; cola.push(v.id); cuelga(i,cola.shift()) } }
   setTimeout(turno2,espera2) };
-const trae=async()=>{ try{ const q=await fetch('api/fotos',{headers:{accept:'application/json'}}); if(!q.ok)throw 0; const d=await q.json(); if(!Array.isArray(d.fotos))throw 0; servidor=d;
-    const hay=new Set(d.fotos), nuevas=d.fotos.filter(id=>!todas.includes(id)&&!propias.has(id)); todas=d.fotos;
+// una foto recién llegada entra de inmediato, con destello
+const llega=id=>{ const libres=esf.map((_,i)=>i).filter(i=>!puestas.has(i)&&!mias.has(i)&&!esf[i].classList.contains('on')); let i;
+  if(libres.length>LIBRES||!puestas.size)i=elige(libres); else{ const[k,v]=[...puestas].sort((a,b)=>a[1].t-b[1].t)[0]; cola.push(v.id); i=k }
+  if(i===undefined){cola.unshift(id);return} cuelga(i,id);
+  if(mueve&&abierto&&!cam.open&&scrollY<H*.7){const[x,y]=centro(esf[i]);junta(x,y,30);setTimeout(()=>{onda(x,y);estalla(x,y,50,1);tin(1318)},420)} };
+let pidiendo=null;
+const trae=()=>pidiendo||(pidiendo=(async()=>{ let n=-1; const primera=!servidor;
+  try{ const q=await fetch('api/fotos',{headers:{accept:'application/json'}}); if(!q.ok)throw 0; const d=await q.json(); if(!Array.isArray(d.fotos))throw 0; servidor=d;
+    const hay=new Set(d.fotos), nuevas=d.fotos.filter(id=>!todas.includes(id)&&!propias.has(id)); todas=d.fotos; n=nuevas.length;
     for(const[i,p]of[...puestas])if(!hay.has(p.id))vacia(i);
-    cola=[...nuevas,...cola.filter(id=>hay.has(id))];                       // las nuevas entran primero
-    $('galeria').hidden=!todas.length; $('galeria').textContent=todas.length===1?'Ver la foto':`Ver ${todas.length} fotos`;
-  }catch{ servidor=servidor||false } };
+    cola=cola.filter(id=>hay.has(id));
+    if(primera)cola=[...nuevas,...cola]; else{ cola=[...nuevas.slice(4),...cola]; nuevas.slice(0,4).forEach((id,k)=>setTimeout(()=>llega(id),k*350)) }
+    $('galeria').hidden=!todas.length; $('galeria').textContent=todas.length===1?'Ver la foto':`Ver ${todas.length} fotos`; $('refresca').removeAttribute('display');
+  }catch{ servidor=servidor||false }
+  pidiendo=null; return n })());
 trae().then(()=>setTimeout(turno2,900));
-// se actualiza cada minuto mientras alguien usa la página
+// consulta cada 4 segundos mientras se usa la página y cada 30 si nadie la toca
+const ronda=()=>setTimeout(async()=>{ if(!document.hidden&&servidor)await trae(); ronda() },Date.now()-ultimaVez<3e5?4000:30000);
+ronda(); document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&servidor){ultimaVez=Date.now();trae()} });
 addEventListener('pointerdown',()=>ultimaVez=Date.now(),{passive:true});
-setInterval(()=>{ if(servidor&&!document.hidden&&Date.now()-ultimaVez<6e5)trae() },6e4);
+// Tocar la estrella actualiza el árbol
+let girando=false;
+pulsa($('estrella'),async()=>{ if(girando)return; girando=true; const[x,y]=centro($('punta')); [1046,1318,1568].forEach((n,k)=>setTimeout(()=>tin(n),k*110));
+  if(mueve)G.fromTo('#punta',{rotation:0,scale:1},{rotation:720,scale:1,transformOrigin:'50% 50%',duration:1.1,ease:'back.inOut(1.6)'}); onda(x,y);estalla(x,y,50,1);
+  const n=await trae(); dice(n<0?'Sin conexión, prueba otra vez':n?(n===1?'¡Llegó una foto nueva!':`¡Llegaron ${n} fotos nuevas!`):'¡Árbol al día!'); setTimeout(()=>girando=false,1200) });
 
 // Subir es decisión de cada persona. Se envía al momento y se avisa el resultado.
 const trasSelfie=()=>{ if(!fin){fin=true;setTimeout(enciende,calma?0:2200)} };
@@ -535,7 +551,7 @@ const envia=async url=>{ cierraCompa();
   try{ const im=new Image(); im.src=url; await im.decode(); const c=document.createElement('canvas');c.width=c.height=400;c.getContext('2d').drawImage(im,0,0,400,400);
     const q=await fetch('api/fotos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({foto:c.toDataURL('image/jpeg',.82),acepta:true})}),d=await q.json().catch(()=>({}));
     if(!q.ok||!d.id)throw new Error((d.error||'El servidor no respondió bien')+` (código ${d.detalle||q.status})`);
-    propias.add(d.id); avisa(url,'¡Foto guardada!',d.publicada?'Ya está en el árbol de todos.':'Sistemas la revisará y luego saldrá en el árbol de todos.');
+    propias.add(d.id); trae(); avisa(url,'¡Foto guardada!',d.publicada?'Ya está en el árbol de todos.':'Sistemas la revisará y luego saldrá en el árbol de todos.');
   }catch(err){ avisa(url,'No se pudo guardar',(err instanceof TypeError?'Parece que no hay conexión':err.message)+'. Tu selfie sigue en tu celular.',()=>envia(url)) } };
 const muro=$('muro');
 $('galeria').onclick=()=>{ $('lista').innerHTML=todas.map(id=>`<div><img loading="lazy" alt="Selfie de un compañero" src="${urlFoto(id)}"></div>`).join(''); muro.showModal(); if(mueve)G.fromTo('#lista div',{scale:0,rotation:()=>azar(-40,40)},{scale:1,rotation:0,duration:.6,stagger:{each:.04,amount:.8},ease:'back.out(2)'}) };
